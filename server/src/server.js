@@ -1,0 +1,63 @@
+import express from "express";
+import path from "path";
+import cors from "cors";
+import { mainRouter } from "./routes/mainRouter.js";
+import session from "express-session";
+import passport from "passport";
+import mongoose from "mongoose";
+import "./config/passport.js";
+import cookieParser from "cookie-parser";
+const app = express();
+app.use(cors({
+  origin: "http://localhost:3001",
+  credentials: true 
+}));
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }));
+
+
+//database connection
+mongoose.connect('mongodb://localhost/jamermobiles')
+.then(()=>console.log("DB connected"))
+.catch((err)=>console.log(err))
+
+app.use(session({
+  secret : "asdfghjkl;'",
+    saveUninitialized:false,
+    resave:false,
+    cookie:{
+        maxAge:60000 * 60,
+        httpOnly: true,
+        sameSite: "lax",   
+        secure: false
+    }
+}))
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+
+// const __dirname = path.resolve();
+// app.use(express.static(path.join(__dirname, "../client/build")));
+// app.get("/", (req, res) => {
+//   res.sendFile(
+//     path.join(__dirname, "../client/build/index.html")
+//   );
+// });
+/* 
+s%3ATryZqCHM0xCR8FcR3WGnAeB4M1FPKPLV.j3mO5rIwXcuWsf9sjXHOs2n7SINsbgyMb%2BQ4zFDp8MU */
+
+app.post("/api/me", (req, res)=>{
+
+  if(req.user){
+    return res.send(true)
+  }
+  res.send(false)
+})
+app.use(mainRouter)
+
+
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
