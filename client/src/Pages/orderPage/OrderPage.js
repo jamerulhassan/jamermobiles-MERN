@@ -13,9 +13,7 @@ const OrderPage = ({loginStatus}) => {
       const fetchData = async () =>{
         try {
           const response = await axios.get(API_URL, {withCredentials : true})
-          const datas = response.data 
-         
-                   
+          const datas = response.data  
           setMobile(datas.mobile[0])
         } catch (err) {
           console.log(err);
@@ -41,7 +39,7 @@ const OrderPage = ({loginStatus}) => {
   const handleOrder = async (e) =>{
     e.preventDefault();
     if(loginStatus !== "true"){
-      nav('/login')
+      nav(`/login/${id}`)
     }
     else{
       if(!validate()){

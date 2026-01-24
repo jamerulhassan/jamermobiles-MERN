@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import LoadingOFLogSign from '../loading/LoadingOFLogSign';
 import "./Login.css";
-const LogInForm = ({handleLogAndSign,loginStatus}) => {  
+const LogInForm = ({handleLogAndSign,loginStatus, mobileId}) => {  
     const nav = useNavigate(); 
     const [errMsg, setErrmsg] = useState('');
     const[user_name, setuser_name] = useState('');
@@ -25,8 +25,12 @@ const LogInForm = ({handleLogAndSign,loginStatus}) => {
           setIsLoading(true)
           const response = await axios.post("https://jamermobiles-backend.onrender.com/api/logout",{},{withCredentials : true})
           if(response.data.status === "successfuly logout"){
-            nav("/")
-            window.location.reload()
+            if(mobileId){
+              nav(`orderPage/${mobileId}`)
+            }else{
+              nav("/")
+              window.location.reload()
+            }
           }
         }catch(err){
           setErrmsg(err.msg)
