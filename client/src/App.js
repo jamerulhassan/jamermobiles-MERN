@@ -24,7 +24,7 @@ function App() {
   const handleLogAndSign = async () => {
   try {
     const res = await axios.post(
-      "http://localhost:3000/api/me",
+      "https://jamermobiles-backend.onrender.com/api/me",
       {},
       { withCredentials: true }
     );
