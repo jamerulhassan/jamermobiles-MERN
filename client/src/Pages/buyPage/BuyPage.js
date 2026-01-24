@@ -11,7 +11,7 @@ import axios from 'axios'
 const BuyPage = () => {
   const [mobile, setMobile] = useState([])
   const {id} = useParams()
-  const API_URL = `http://localhost:3000/api/mobile/${id}`;
+  const API_URL = `https://jamermobiles-backend.onrender.com/api/mobile/${id}`;
   useEffect(()=>{
       const fetchData = async () =>{
         try {

@@ -24,7 +24,7 @@ const SignupForm = ({handleLogAndSign, loginStatus}) => {
           setErrmsg('')
           setIsLoading(true)
           
-          const response = await axios.post("http://localhost:3000/api/signout",{},{withCredentials:true})
+          const response = await axios.post("https://jamermobiles-backend.onrender.com/api/signout",{},{withCredentials:true})
                     console.log("inside os the sign in form signout");
 
           console.log(response.data);
@@ -48,7 +48,7 @@ const SignupForm = ({handleLogAndSign, loginStatus}) => {
           try{
             setErrmsg('');
             setIsLoading(true);
-            const response = await axios.post("http://localhost:3000/api/signin",{user_name, password, address},{ withCredentials: true })   
+            const response = await axios.post("https://jamermobiles-backend.onrender.com/api/signin",{user_name, password, address},{ withCredentials: true })   
             if(response.data.status === "success"){
               nav("/");
               handleLogAndSign();

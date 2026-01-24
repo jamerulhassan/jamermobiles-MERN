@@ -23,7 +23,7 @@ const LogInForm = ({handleLogAndSign,loginStatus}) => {
         try{
           setErrmsg('')
           setIsLoading(true)
-          const response = await axios.post("http://localhost:3000/api/logout",{},{withCredentials : true})
+          const response = await axios.post("https://jamermobiles-backend.onrender.com/api/logout",{},{withCredentials : true})
           if(response.data.status === "successfuly logout"){
             nav("/")
             window.location.reload()
@@ -42,7 +42,7 @@ const LogInForm = ({handleLogAndSign,loginStatus}) => {
           try{
             setErrmsg("")
             setIsLoading(true)
-            const response = await axios.post("http://localhost:3000/api/login",{user_name,password},{withCredentials : true})
+            const response = await axios.post("https://jamermobiles-backend.onrender.com/api/login",{user_name,password},{withCredentials : true})
             if(response.data.status === "successfuly login"){
               nav("/")
               handleLogAndSign()

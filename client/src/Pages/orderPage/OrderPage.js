@@ -8,7 +8,7 @@ const OrderPage = ({loginStatus}) => {
   const [mobile, setMobile] = useState([])
   const {id} = useParams()
   const orderItem_id = id;
-  const API_URL = `http://localhost:3000/api/mobile/${id}`;
+  const API_URL = `https://jamermobiles-backend.onrender.com/api/mobile/${id}`;
   useEffect(()=>{
       const fetchData = async () =>{
         try {

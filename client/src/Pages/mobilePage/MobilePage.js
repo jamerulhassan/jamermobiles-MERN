@@ -8,7 +8,7 @@ import Loading from '../../Components/loading/Loading'
 const MobilePage = ({handleVisit}) => {
     const {brandName} = useParams();
 
-    const API_URL=`http://localhost:3000/brands/${brandName}`;
+    const API_URL=`https://jamermobiles-backend.onrender.com/brands/${brandName}`;
     const [mobiles, setmobiles] = useState([])
     const [isLoading, setIsLoading] = useState(true)
     const [fetchError, setFetchError] = useState(null)
