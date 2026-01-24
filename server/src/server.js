@@ -8,18 +8,19 @@ import mongoose from "mongoose";
 import "./config/passport.js";
 import cookieParser from "cookie-parser";
 const app = express();
-app.use(cors({
+/* app.use(cors({
   origin: "http://localhost:3001",
   credentials: true 
-}));
+})); */
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }));
 
 /* https://jamermobiles-backend.onrender.com */
 //database connection
 mongoose.connect(process.env.MONGO_URI)
-.then(()=>console.log("DB connected"))
-.catch((err)=>console.log(err))
+  .then(() => console.log("MongoDB connected"))
+  .catch(err => console.error("MongoDB connection error:", err));
+
 
 app.use(session({
   secret : "asdfghjkl;'",
