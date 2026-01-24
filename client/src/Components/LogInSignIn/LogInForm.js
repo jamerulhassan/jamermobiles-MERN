@@ -25,7 +25,11 @@ const LogInForm = ({handleLogAndSign,loginStatus, mobileId}) => {
           setIsLoading(true)
           const response = await axios.post("https://jamermobiles-backend.onrender.com/api/logout",{},{withCredentials : true})
           if(response.data.status === "successfuly logout"){
+            console.log(mobileId);
+            
             if(mobileId){
+              console.log("hello");
+              
               nav(`orderPage/${mobileId}`)
             }else{
               nav("/")
