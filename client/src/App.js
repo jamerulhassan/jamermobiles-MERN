@@ -28,7 +28,7 @@ function App() {
       {},
       { withCredentials: true }
     );
-    console.log(res.data);
+    console.log(res.data + "app.js");
     
     setLoginStatus(res.data === true ? "true" : "false");
   } catch (err) {

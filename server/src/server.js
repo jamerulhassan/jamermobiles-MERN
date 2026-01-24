@@ -49,6 +49,8 @@ app.use(passport.session());
 s%3ATryZqCHM0xCR8FcR3WGnAeB4M1FPKPLV.j3mO5rIwXcuWsf9sjXHOs2n7SINsbgyMb%2BQ4zFDp8MU */
 
 app.post("/api/me", (req, res)=>{
+  console.log(req.user);
+  
   if(req.user){
     return res.send(true)
   }
