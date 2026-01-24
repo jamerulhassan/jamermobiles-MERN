@@ -49,6 +49,8 @@ const SignupForm = ({handleLogAndSign, loginStatus}) => {
             setErrmsg('');
             setIsLoading(true);
             const response = await axios.post("https://jamermobiles-backend.onrender.com/api/signin",{user_name, password, address},{ withCredentials: true })   
+            console.log(response);
+            
             if(response.data.status === "success"){
               nav("/");
               handleLogAndSign();
