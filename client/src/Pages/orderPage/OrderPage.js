@@ -14,7 +14,7 @@ const OrderPage = ({loginStatus}) => {
         try {
           const response = await axios.get(API_URL, {withCredentials : true})
           const datas = response.data 
-          console.log(response);
+         
                    
           setMobile(datas.mobile[0])
         } catch (err) {
@@ -51,7 +51,7 @@ const OrderPage = ({loginStatus}) => {
         try{
           setErrmsg('');
           setIsLoading(true);
-          const response = await axios.post("http://localhost:3000/api/order",{customer_name, phoneno, address, orderItem_id},{withCredentials : true})   
+          const response = await axios.post("https://jamermobiles-backend.onrender.com/api/order",{customer_name, phoneno, address, orderItem_id},{withCredentials : true})   
         /*  console.log(response); */
           if(response.data.status === "success"){
             nav("/");
