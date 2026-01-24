@@ -13,7 +13,9 @@ const OrderPage = ({loginStatus}) => {
       const fetchData = async () =>{
         try {
           const response = await axios.get(API_URL, {withCredentials : true})
-          const datas = response.data          
+          const datas = response.data 
+          console.log(response);
+                   
           setMobile(datas.mobile[0])
         } catch (err) {
           console.log(err);
