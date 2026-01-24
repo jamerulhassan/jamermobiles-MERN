@@ -49,10 +49,13 @@ const SignupForm = ({handleLogAndSign, loginStatus}) => {
             setErrmsg('');
             setIsLoading(true);
             const response = await axios.post("https://jamermobiles-backend.onrender.com/api/signin",{user_name, password, address},{ withCredentials: true })   
-            console.log(response);
-            
             if(response.data.status === "success"){
-              nav("/");
+              const orderItem_id = JSON.parse(localStorage.getItem("flag"))
+              if(orderItem_id){
+                nav(`orderPage/${orderItem_id}`)
+              }else{
+                nav("/")
+              }
               handleLogAndSign();
             }else if(response.data.status === "user_name is already taken"){
               setErrmsg("user name is already taken")

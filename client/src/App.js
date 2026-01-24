@@ -51,9 +51,12 @@ useEffect(() => {
           <Route index element={<Login handleLogAndSign = {handleLogAndSign} loginStatus = {loginStatus} />}/>
           <Route path="orderPage/:id" element={<OrderPage individualData={individualData} loginStatus = {loginStatus}/>}/>
         </Route>
-
-        <Route path="/login" element={<Login handleLogAndSign = {handleLogAndSign} loginStatus = {loginStatus} />}/>
-        <Route path="/signup" element={<Signup handleLogAndSign = {handleLogAndSign} loginStatus = {loginStatus} />}/>
+        <Route path="/signup">
+          <Route index  element={<Signup handleLogAndSign = {handleLogAndSign} loginStatus = {loginStatus} />}/>
+          <Route path="orderPage/:id" element={<OrderPage individualData={individualData} loginStatus = {loginStatus}/>}/>
+        </Route>
+        {/* <Route path="/login" element={<Login handleLogAndSign = {handleLogAndSign} loginStatus = {loginStatus} />}/>
+        <Route path="/signup" element={<Signup handleLogAndSign = {handleLogAndSign} loginStatus = {loginStatus} />}/> */}
         <Route path="/brand/:brandName">
           <Route index element={<MobilePage handleVisit={handleVisit} />}/>
           <Route path="BuyPage/:id" element={<BuyPage individualData={individualData} />}/>
