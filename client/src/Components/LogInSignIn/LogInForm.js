@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import LoadingOFLogSign from '../loading/LoadingOFLogSign';
 import "./Login.css";
-const LogInForm = ({handleLogAndSign,loginStatus, mobileId}) => {  
+const LogInForm = ({handleLogAndSign,loginStatus}) => {  
     const nav = useNavigate(); 
     const [errMsg, setErrmsg] = useState('');
     const[user_name, setuser_name] = useState('');
@@ -25,16 +25,8 @@ const LogInForm = ({handleLogAndSign,loginStatus, mobileId}) => {
           setIsLoading(true)
           const response = await axios.post("https://jamermobiles-backend.onrender.com/api/logout",{},{withCredentials : true})
           if(response.data.status === "successfuly logout"){
-            console.log(mobileId);
-            
-            if(mobileId){
-              console.log("hello");
-              
-              nav(`orderPage/${mobileId}`)
-            }else{
-              nav("/")
-              window.location.reload()
-            }
+            nav("/")
+            window.location.reload()
           }
         }catch(err){
           setErrmsg(err.msg)
@@ -52,6 +44,10 @@ const LogInForm = ({handleLogAndSign,loginStatus, mobileId}) => {
             setIsLoading(true)
             const response = await axios.post("https://jamermobiles-backend.onrender.com/api/login",{user_name,password},{withCredentials : true})
             if(response.data.status === "successfuly login"){
+              const orderItem_id = JSON.parse(localStorage.getItem("flag"))
+              if(orderItem_id){
+                nav(`orderPage/${orderItem_id}`)
+              }
               nav("/")
               handleLogAndSign()
             }else if(response.data.status === "userNotFound"){

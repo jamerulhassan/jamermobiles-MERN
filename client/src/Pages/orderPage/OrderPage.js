@@ -39,7 +39,8 @@ const OrderPage = ({loginStatus}) => {
   const handleOrder = async (e) =>{
     e.preventDefault();
     if(loginStatus !== "true"){
-      nav(`/login/${id}`)
+      localStorage.setItem("flag", JSON.stringify(orderItem_id))
+      nav("/login")
     }
     else{
       if(!validate()){
@@ -52,6 +53,7 @@ const OrderPage = ({loginStatus}) => {
           const response = await axios.post("https://jamermobiles-backend.onrender.com/api/order",{customer_name, phoneno, address, orderItem_id},{withCredentials : true})   
         /*  console.log(response); */
           if(response.data.status === "success"){
+            
             nav("/");
             alert("your order has successfully placed!!!")
           }else {

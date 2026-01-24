@@ -46,7 +46,7 @@ useEffect(() => {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Content />}/>
-        <Route path="/login/:mobileId" element={<Login handleLogAndSign = {handleLogAndSign} loginStatus = {loginStatus} />}/>
+        <Route path="/login" element={<Login handleLogAndSign = {handleLogAndSign} loginStatus = {loginStatus} />}/>
         <Route path="/signup" element={<Signup handleLogAndSign = {handleLogAndSign} loginStatus = {loginStatus} />}/>
         <Route path="/brand/:brandName">
           <Route index element={<MobilePage handleVisit={handleVisit} />}/>
