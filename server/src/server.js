@@ -57,7 +57,7 @@ app.post("/api/me", (req, res)=>{
 app.use(mainRouter)
 
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });

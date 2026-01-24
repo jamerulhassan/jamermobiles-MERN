@@ -1,12 +1,10 @@
-
 import axios from 'axios';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
-import LoadingOFLogSign from '../loading/LoadingOFLogSign'; 
+import LoadingOFLogSign from '../loading/LoadingOFLogSign';
 import "./Login.css";
 const LogInForm = ({handleLogAndSign,loginStatus}) => {  
-  
     const nav = useNavigate(); 
     const [errMsg, setErrmsg] = useState('');
     const[user_name, setuser_name] = useState('');
@@ -18,7 +16,7 @@ const LogInForm = ({handleLogAndSign,loginStatus}) => {
           return false
       }
       return true
-      }
+    }
     const handleLoginAndLogout = async (e) => {
       e.preventDefault()
       if(e.nativeEvent.submitter.name === "Logout"){
@@ -27,8 +25,8 @@ const LogInForm = ({handleLogAndSign,loginStatus}) => {
           setIsLoading(true)
           const response = await axios.post("http://localhost:3000/api/logout",{},{withCredentials : true})
           if(response.data.status === "successfuly logout"){
-              nav("/")
-              window.location.reload()
+            nav("/")
+            window.location.reload()
           }
         }catch(err){
           setErrmsg(err.msg)
@@ -42,16 +40,16 @@ const LogInForm = ({handleLogAndSign,loginStatus}) => {
         return;
         }else{
           try{
-            setErrmsg('')
+            setErrmsg("")
             setIsLoading(true)
             const response = await axios.post("http://localhost:3000/api/login",{user_name,password},{withCredentials : true})
             if(response.data.status === "successfuly login"){
-                nav("/")
-                handleLogAndSign()
+              nav("/")
+              handleLogAndSign()
             }else if(response.data.status === "userNotFound"){
-                setErrmsg("You didn't register yet!! Do the Signup")
+              setErrmsg("You didn't register yet!! Do the Signup")
             }else if(response.data.status === "password Incorrect"){
-                setErrmsg("Enter the correct password")
+              setErrmsg("Enter the correct password")
             }
           }
           catch(err){
@@ -63,7 +61,6 @@ const LogInForm = ({handleLogAndSign,loginStatus}) => {
         }
       }
     }
-    
   return (
     <>
        <form method="post" onSubmit={(e)=>handleLoginAndLogout(e)} className='loginSignForm'>
@@ -99,5 +96,4 @@ const LogInForm = ({handleLogAndSign,loginStatus}) => {
     </>
   )
 }
-
 export default LogInForm
