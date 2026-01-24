@@ -15,9 +15,9 @@ app.use(cors({
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }));
 
-
+/* https://jamermobiles-backend.onrender.com */
 //database connection
-mongoose.connect('mongodb://localhost/jamermobiles')
+mongoose.connect(process.env.MONGO_URI)
 .then(()=>console.log("DB connected"))
 .catch((err)=>console.log(err))
 
