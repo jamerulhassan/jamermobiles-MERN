@@ -23,16 +23,18 @@ mongoose.connect(process.env.MONGO_URI)
 
 
 app.use(session({
-  secret : "asdfghjkl;'",
-    saveUninitialized:false,
-    resave:false,
-    cookie:{
-        maxAge:60000 * 60,
-        httpOnly: true,
-        sameSite: "lax",   
-        secure: false
-    }
-}))
+  name: "connect.sid",
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    maxAge: 1000 * 60 * 60,
+    httpOnly: true,
+    secure: true,
+    sameSite: "none"       
+  }
+}));
+
 
 app.use(passport.initialize());
 app.use(passport.session());
